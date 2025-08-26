@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية - هشام عبداللطيف المجمر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+            --light-text: #666;
+            --border-color: #ddd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: var(--primary-color);
+            margin: 20px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .left-column {
+            flex: 1;
+            padding: 25px;
+            background: var(--secondary-color);
+            min-width: 300px;
+        }
+        
+        .right-column {
+            flex: 2;
+            padding: 25px;
+            min-width: 300px;
+        }
+        
+        .contact-info, .skills, .languages {
+            margin-bottom: 25px;
+        }
+        
+        .contact-item, .skill-item, .language-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .contact-item i, .skill-item i, .language-item i {
+            margin-left: 10px;
+            color: var(--primary-color);
+            width: 25px;
+        }
+        
+        .skill-level {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        .skill-value {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        .progress-90 { width: 90%; }
+        .progress-85 { width: 85%; }
+        .progress-80 { width: 80%; }
+        .progress-75 { width: 75%; }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .experience-item:last-child, .education-item:last-child, .project-item:last-child {
+            border-bottom: none;
+        }
+        
+        .company, .degree {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .description {
+            color: var(--light-text);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 5px 5px 5px 0;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin: 0 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .social-link {
+                border: 1px solid var(--primary-color);
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--accent-color);
+        }
+        
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .achievement-list {
+            list-style-type: none;
+        }
+        
+        .achievement-list li {
+            margin-bottom: 10px;
+            padding-right: 20px;
+            position: relative;
+        }
+        
+        .achievement-list li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+        
+        .keyword-highlight {
+            background-color: #f0f5ff;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container no-print">
+        <button class="btn" onclick="window.print()"><i class="fas fa-print"></i> طباعة السيرة الذاتية</button>
+        <a href="#" class="btn" id="download-pdf"><i class="fas fa-download"></i> حفظ كPDF</a>
+    </div>
+
+    <div class="cv-container">
+        <div class="header">
+            <h1>هشام عبداللطيف المجمر</h1>
+            <h2>مهندس تقنية معلومات - مطور برمجيات</h2>
+            <p>مهندس تقنية معلومات أمتلك إمكانيات في تصميم وتطوير وصيانة أنظمة تكنولوجيا المعلومات. لدي خلفية في تحليل الأنظمة، إدارة الشبكات، وأمن المعلومات.</p>
+            <div class="header-badges">
+                <span class="badge">مهندس IT</span>
+                <span class="badge">مطور برمجيات</span>
+                <span class="badge"> قواعد بيانات</span>
+                <span class="badge">  ذكاء اصطناعي </span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="left-column">
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>773988932 | 779254189</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>hshamalmojamr53@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>www.hishamalmojamer.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Sanaa, Bait Boes</span>
+                    </div>
+                </div>
+                
+                <div class="skills">
+                    <h3>المهارات التقنية</h3>
+                    <div class="skill-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <span>تطوير تطبيقات <span class="keyword-highlight">C#</span></span>
+                            <div class="skill-level"><div class="skill-value progress-90"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <span>تطوير تطبيقات <span class="keyword-highlight">Flutter</span></span>
+                            <div class="skill-level"><div class="skill-value progress-85"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-database"></i>
+                        <div>
+                            <span>قواعد البيانات <span class="keyword-highlight">(SQL, Oracle, MySQL)</span></span>
+                            <div class="skill-level"><div class="skill-value progress-90"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <div>
+                            <span>تصميم مواقع الويب</span>
+                            <div class="skill-level"><div class="skill-value progress-85"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <span>الذكاء الاصطناعي والتعلم الآلي</span>
+                            <div class="skill-level"><div class="skill-value progress-80"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skills">
+                    <h3>المهارات الشخصية</h3>
+                    <div class="skill-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>الابتكار والإبداع</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>التحليل وإتخاذ القرارات</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-users"></i>
+                        <span>العمل ضمن الفريق </span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>التخطيط وإدارة المشاريع</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-pen-fancy"></i>
+                        <span>كتابة المحتوى التسويقي</span>
+                    </div>
+                </div>
+                
+                <div class="languages">
+                    <h3>اللغات</h3>
+                    <div class="language-item">
+                        <i class="fas fa-language"></i>
+                        <div>
+                            <span>العربية (اللغة الأم)</span>
+                            <div class="skill-level"><div class="skill-value progress-100"></div></div>
+                        </div>
+                    </div>
+                    <div class="language-item">
+                        <i class="fas fa-language"></i>
+                        <div>
+                            <span>الإنجليزية</span>
+                            <div class="skill-level"><div class="skill-value progress-85"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/هشام-المجمر-098222374" class="social-link" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/" class="social-link" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://wa.me/779254189" class="social-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="section">
+                    <h3>الملف الشخصي</h3>
+                    <p>مهندس تقنية معلومات ومطور برمجيات أعمل في تصميم وتطوير حلول تقنية مبتكرة. مثل تطوير تطبيقات الويب والجوال باستخدام <span class="keyword-highlight">Python</span> و <span class="keyword-highlight">Flutter</span>، بالإضافة الى إدارة قواعد البيانات والعمل على تطوير حلول الذكاء الاصطناعي. أسعى دائمًا لمواكبة أحدث التقنيات وتطبيقها في حل المشكلات المعقدة لتحقيق أقصى قيمة للمستخدمين والشركات.</p>
+                </div>
+                
+                <div class="section">
+                    <h3>الخبرات المهنية</h3>
+                    <div class="experience-item">
+                        <div class="company">مهندس دعم فني - شركة SparkTouch للبرمجيات</div>
+                        <div class="description">
+                            <ul class="achievement-list">
+                                <li>تقديم الدعم الفني للأنظمة البرمجية وحل المشكلات التقنية </li>
+                                <li>تحليل وتطوير أداء الأنظمة لتحسين كفاءتها وموثوقيتها</li>
+                                <li>تطوير وإعداد تقارير أداء مفصلة لأنظمة الشركة</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="company">متدرب في قسم IT - كاك بنك</div>
+                        <div class="description">
+                            <ul class="achievement-list">
+                                <li>اكتساب خبرة عملية في إدارة البنية التحتية لتكنولوجيا المعلومات   </li>
+                                <li>التدرب في أمن المعلومات وتطوير الانظمة والتطبيقات</li>
+                                <li>التدرب على إدارة الشبكات والخوادم    </li>
+                                <li> التدرب في إدارة المخاطر والانتشال من الكوارث</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="company">كاتب محتوى تسويقي حر</div>
+                        <div class="description">
+                            <ul class="achievement-list">
+                                <li>كتابة محتوى فعال</li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>أبرز المشاريع الجامعية</h3>
+                    <div class="project-item">
+                        <div class="company">نموذج ذكاء اصطناعي AI للمحادثة ومساعد ذكي</div>
+                        <div class="description">
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="company">موقع إدارة ومشاركة المشاريع</div>
+                        <div class="description">
+                            <p>أعمل على مشروع منصة ويب متكاملة لإدارة المشاريع البرمجية والتعاون بين فرق التطوير، مزودة بأدوات متقدمة للتتبع وإعداد التقارير .</p>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="company">نظام Web إدارة المخازن مدعوم بالذكاء الاصطناعي</div>
+                        <div class="description">
+                            <p>نظام لإدارة المخازن يتضمن تنبؤات بالطلب باستخدام خوارزميات الذكاء الاصطناعي، مما يقلل التكاليف ويزيد الكفاءة.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tags">
+                        <span class="tag">C#</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">SQL Server</span>
+                        <span class="tag">Oracle</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">NoSQL</span>
+                        <span class="tag">PL/SQL</span>
+                        <span class="tag">تطوير الويب</span>
+                        <span class="tag">تطبيقات الجوال</span>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>التعليم</h3>
+                    <div class="education-item">
+                        <div class="degree">طالب سنة رابعة في تقنية المعلومات</div>
+                        <div class="company">كلية الحاسوب - جامعة الرازي</div>
+                        
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3> الدورات</h3>
+                    <div class="education-item">
+                        <div class="company">دورات متخصصة في كتابة المحتوى والتسويق الرقمي</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="company">دورات في تطوير تطبيقات الذكاء الاصطناعي وتعلم الآلة</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="company">دورات في إدارة قواعد البيانات Oracle و SQL Server</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // يمكن إضافة وظيفة لتحويل الصفحة إلى PDF باستخدام مكتبة jsPDF
+        document.getElementById('download-pdf').addEventListener('click', function() {
+            alert('لتحويل السيرة الذاتية إلى PDF، يمكنك استخدام زر الطباعة واختيار "حفظ كـ PDF" من خيارات الطابعة');
+        });
+    </script>
+</body>
+</html>
